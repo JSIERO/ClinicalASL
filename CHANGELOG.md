@@ -23,6 +23,9 @@ ClinicalASL Pipeline — Changelog
   results do not change.
 - Code: shared DICOM export code in `utils/dicom_common.py` (grayscale/colour modules 956 -> 507 lines incl. the
   shared module), same output intended; removed unused `asl_t1_from_m0.py`; `load_parameters` default config path fixed.
+- Output disclaimer is now "ClinicalASL, in-house, NOT CE MARKED" (was "ClinicalASL, NOT CE MARKED"; clinical review
+  2026-11-23) in PNG titles, SeriesDescription (longest 60 of 64 characters), ImageComments and DerivationDescription;
+  one `DISCLAIMER` constant in `utils/dicom_common.py`; PNG title font 18 instead of 20 so the longer title fits.
 - Repo: `tools/` with run comparison and DICOM validation scripts (`compare_dicom.py`, `nightly_verify.ps1`, ...;
   `compare_maps.py` also reports median |d|, the QMS V4 criterion);
   `AGENTS.md` (instructions for AI coding tools, CLAUDE.md imports it); `.gitignore` excludes DICOM/NIfTI.

@@ -23,7 +23,7 @@ from clinical_asl_pipeline.__version__ import __version__ as TOOL_VERSION
 from pydicom.dataset import FileDataset, FileMetaDataset
 from pydicom.uid import generate_uid, ExplicitVRLittleEndian, SecondaryCaptureImageStorage
 from PIL import Image
-from clinical_asl_pipeline.utils.dicom_common import IMPLEMENTATION_UID_ROOT
+from clinical_asl_pipeline.utils.dicom_common import IMPLEMENTATION_UID_ROOT, DISCLAIMER
 
 def save_png_to_dicom(png_path, output_path, series_description, series_instance_uid,  instance_number=1, source_dicom_path=None):
     #   Convert a PNG image to DICOM format.
@@ -77,8 +77,8 @@ def save_png_to_dicom(png_path, output_path, series_description, series_instance
     ds.SeriesNumber = 999  # Secondary Capture images typically have a fixed series number, here 999 is used as a placeholder
     ds.InstanceNumber = instance_number
     # All PNG captures share one series (999): one SeriesDescription for the series, the map name per image
-    ds.SeriesDescription = "ASL results (ClinicalASL, NOT CE MARKED)"
-    ds.ImageComments = f"{series_description} - ClinicalASL, NOT CE MARKED"
+    ds.SeriesDescription = f"ASL results ({DISCLAIMER})"
+    ds.ImageComments = f"{series_description} - {DISCLAIMER}"
     
     # 2) Copy StudyID exactly as your site uses it; enforce SH (<=12 ASCII)
     raw_sid = getattr(template_ds, 'StudyID', None)

@@ -23,6 +23,7 @@ from clinical_asl_pipeline.__version__ import __version__ as TOOL_VERSION
 
 IMPLEMENTATION_UID_ROOT = "1.3.6.1.4.1.54321.1.1"  # ClinicalASL UID root (not a registered PEN)
 UID_PREFIX = IMPLEMENTATION_UID_ROOT + '.'
+DISCLAIMER = "ClinicalASL, in-house, NOT CE MARKED"  # on every PNG and DICOM output (QMS V8)
 UNITS = {'CBF': 'ml/100g/min', 'CVR': 'ml/100g/min', 'ATA': 'ml/100g/min', 'AAT': 's'}
 
 
@@ -85,8 +86,8 @@ def set_common_metadata(ds, name, unit_str, type_tag, conversion_type=None):
     ds.ContentTime = now.strftime('%H%M%S.%f')
     ds.ContentLabel = type_tag.upper()
     ds.ContentDescription = f"ClinicalASL-Siero: {type_tag.upper()} [{unit_str}]"
-    ds.SeriesDescription = f"{name} (ClinicalASL, NOT CE MARKED)"
-    ds.DerivationDescription = f"NOT CE MARKED - ClinicalASL-Siero: {type_tag.upper()}"
+    ds.SeriesDescription = f"{name} ({DISCLAIMER})"
+    ds.DerivationDescription = f"{DISCLAIMER} - ClinicalASL-Siero: {type_tag.upper()}"
 
     # DCM 126302: post-processed derivative (PS3.16 Table D-1), so PACS identifies these as derived images
     code_item = Dataset()
@@ -98,7 +99,7 @@ def set_common_metadata(ds, name, unit_str, type_tag, conversion_type=None):
     ds.SoftwareVersions = f'ClinicalASL v{TOOL_VERSION}, https://github.com/JSIERO/ClinicalASL'
     ds.InstitutionName = getattr(ds, 'InstitutionName', 'University Medical Center Utrecht')
     ds.Manufacturer = f"ClinicalASL v{TOOL_VERSION}, https://github.com/JSIERO/ClinicalASL"
-    ds.ImageComments = "ClinicalASL, NOT CE MARKED"
+    ds.ImageComments = DISCLAIMER
     if conversion_type:
         ds.ConversionType = conversion_type  # SC Equipment module, Type 1
     for tag in ('SeriesDescription', 'Manufacturer', 'SoftwareVersions', 'InstitutionName'):

@@ -35,8 +35,8 @@ CVR mode 231 files / 15 series; single mode 99 files / 7 series.
   devon AAT, vik CVR from `colormaps/*.mat`); index 0 black = outside the mask. CVR is offset to uint16 (+32768).
   No Rescale, no W/L, no RWVM on colour. ConversionType WSD.
 - PNG SC: 8-bit RGB, PatientOrientation L\P, Laterality copied, map name in ImageComments, one SeriesDescription
-  "ASL results (ClinicalASL, NOT CE MARKED)". Instance 1 = CVR (cvr mode), then CBF, AAT, ATA x contexts.
-- Every series: SeriesDescription `<name> (ClinicalASL, NOT CE MARKED)`, ImageType DERIVED\SECONDARY\QUANTITATIVE,
+  "ASL results (ClinicalASL, in-house, NOT CE MARKED)". Instance 1 = CVR (cvr mode), then CBF, AAT, ATA x contexts.
+- Every series: SeriesDescription `<name> (ClinicalASL, in-house, NOT CE MARKED)`, ImageType DERIVED\SECONDARY\QUANTITATIVE,
   DerivationCodeSequence DCM 126302, ReferencedSeriesSequence to the source, UIDs under root 1.3.6.1.4.1.54321.1.1
   (not a registered PEN: flag it if asked about conformance).
 - Single-frame templates: source files with TemporalPositionIdentifier 1 and Philips phase (2001,1008) 1, one per
@@ -45,7 +45,7 @@ CVR mode 231 files / 15 series; single mode 99 files / 7 series.
 ## Tag length limits (check the worst case before adding text)
 LO 64 (SeriesDescription, ProtocolName, ContentDescription, Manufacturer, SoftwareVersions, InstitutionName),
 SH 16 (StudyID, LUTLabel), CS 16 (ContentLabel, uppercase), ST 1024 (DerivationDescription), LT 10240 (ImageComments).
-Longest SeriesDescription today: "ASL CBF preACZ COLOR (ClinicalASL, NOT CE MARKED)" = 50 chars.
+Longest SeriesDescription today: "ASL CBF postACZ COLOR (ClinicalASL, in-house, NOT CE MARKED)" = 60 chars (`DISCLAIMER` in utils/dicom_common.py).
 
 ## Verification
 Default: quick compile/import check now, then `tools\nightly_verify.ps1 -Name <name> -Steps export,dciodvfy` tonight
