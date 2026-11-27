@@ -10,7 +10,7 @@
 #   Register-ScheduledTask ClinicalASL_nightly_<name> -Action $a -Trigger (New-ScheduledTaskTrigger -Once -At 01:00) -Settings (New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable)
 param(
   [Parameter(Mandatory = $true)][string]$Name,
-  [string]$Image = "jeroensnl/mri_diamox_umcu_clinicalasl_cvr_imager:1.2.0",
+  [string]$Image = "jeroensnl/clinicalasl_umcu_imagr:1.2.1",
   [string]$Ref = "G:\DATA\MOYAMOYA\IMAGER\tests\v1.2.0_image",
   [string[]]$Steps = @("export", "cvr", "single", "dciodvfy", "compare"),
   [switch]$ImageCode

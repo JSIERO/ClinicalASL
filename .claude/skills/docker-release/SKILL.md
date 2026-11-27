@@ -1,6 +1,6 @@
 ---
 name: docker-release
-description: Build, check and release the ClinicalASL Docker image for IMAGR (jeroensnl/mri_diamox_umcu_clinicalasl_cvr_imager). Use for Dockerfile/dependency changes, version bumps and the release checklist (version sync, build, nightly validation, changelog, tag, push).
+description: Build, check and release the ClinicalASL Docker image for IMAGR (jeroensnl/clinicalasl_umcu_imagr). Use for Dockerfile/dependency changes, version bumps and the release checklist (version sync, build, nightly validation, changelog, tag, push).
 ---
 
 Read the Dockerfile and AGENTS.md "Build / run" first. Use PowerShell for docker with Windows paths.
@@ -38,7 +38,7 @@ Entrypoint: `bash|python|qasl|hd-bet|dcm2niix|...` pass through, else `run_pipel
    + header build comment, AGENTS.md and INSTALL.md build/run commands. `Grep` for the old version string to be sure.
 2. CHANGELOG.md: new section at the top, short bullets, user-visible changes only.
 3. Build (ask first):
-   `docker build --secret id=qasl_key,src=G:\DATA\MOYAMOYA\IMAGER\qi-key-jeroen --build-arg APP_VERSION=<v> -t jeroensnl/mri_diamox_umcu_clinicalasl_cvr_imager:<v> .`
+   `docker build --secret id=qasl_key,src=G:\DATA\MOYAMOYA\IMAGER\qi-key-jeroen --build-arg APP_VERSION=<v> -t jeroensnl/clinicalasl_umcu_imagr:<v> .`
    Run in the background with output to a log; check for "FINAL OK" and "QASL + HD-BET OK"; `docker images` size ~6.6 GB.
 4. Smoke: `docker run --rm <image:v> python run_pipeline.py --version`.
 5. Validation (~1.5 h): schedule it tonight with `tools\nightly_verify.ps1 -Image <image:v> -Name v<v>_image`

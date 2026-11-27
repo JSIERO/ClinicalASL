@@ -58,7 +58,7 @@ Expected for a pure refactor: all files identical apart from UIDs/times. Manual 
    `tests\v*_image\*\work` folders keep just `ASL/`, `FIGURE_RESULTS/` and the dcm2niix logs (CVR mode only;
    for single mode use `--mode single` on the same copy).
 2. Run the working-tree code in the released image (PowerShell):
-   `docker run --rm --network none -w /fix -e PYTHONPATH=/fix -v "<repo>\python:/fix:ro" -v "<copy>:/workingdir" -v "<out>:/output" --entrypoint python jeroensnl/mri_diamox_umcu_clinicalasl_cvr_imager:1.2.0 /fix/export_results.py /workingdir /output [--mode single]`
+   `docker run --rm --network none -w /fix -e PYTHONPATH=/fix -v "<repo>\python:/fix:ro" -v "<copy>:/workingdir" -v "<out>:/output" --entrypoint python jeroensnl/clinicalasl_umcu_imagr:1.2.0 /fix/export_results.py /workingdir /output [--mode single]`
 3. Check: exit code, `Select-String <out>\clinicalasl.log -Pattern 'ERROR|Traceback'`, file/series counts against the
    table above, `python tools\compare_dicom.py <reference out> <out>`; NIfTIs bit-identical to the reference.
 4. Validate: `python tools\run_dciodvfy.py <out> G:\DATA\MOYAMOYA\IMAGER\dciodvfy\<name>` (host python; dicom3tools in

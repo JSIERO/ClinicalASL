@@ -12,6 +12,8 @@ ClinicalASL Pipeline — Changelog
 
 ## v1.2.1 — 2026-11-19 (minor; verification in the nightly run, image not built yet)
 
+- Docker Hub repository renamed to `jeroensnl/clinicalasl_umcu_imagr` (was
+  `jeroensnl/mri_diamox_umcu_clinicalasl_cvr_imager`, which keeps the images up to 1.2.0).
 - Logging: one line per DICOM series instead of five header lines per file; no PatientID, StudyID, StudyDate/Time
   or StudyInstanceUID in `clinicalasl.log` any more. Step 2 logs one line per skipped SeriesDescription instead of
   every skipped file path. A CVR log goes from ~1700 to ~300 lines.

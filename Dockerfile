@@ -8,7 +8,7 @@
 #
 # Build (QASL key passed as BuildKit secret, never stored in a layer):
 #   docker build --secret id=qasl_key,src=G:\DATA\MOYAMOYA\IMAGER\qi-key-jeroen \
-#       --build-arg APP_VERSION=1.2.1 -t jeroensnl/mri_diamox_umcu_clinicalasl_cvr_imager:1.2.1 .
+#       --build-arg APP_VERSION=1.2.1 -t jeroensnl/clinicalasl_umcu_imagr:1.2.1 .
 # =========================
 
 # =========================

@@ -2,7 +2,8 @@
 
 Clinical multi-delay ASL pipeline (MRI DIAMOX, UMC Utrecht): baseline + stimulus (pre/post acetazolamide) ASL
 DICOM in, CBF / AAT / ATA / CVR maps out as NIfTI, PNG and PACS-ready DICOM. Runs as one Docker image on the
-IMAGR platform (`jeroensnl/mri_diamox_umcu_clinicalasl_cvr_imager`). Not CE marked / FDA cleared.
+IMAGR platform (`jeroensnl/clinicalasl_umcu_imagr`; up to 1.2.0 `jeroensnl/mri_diamox_umcu_clinicalasl_cvr_imager`).
+Not CE marked / FDA cleared.
 Sister project: FetalSVR (same container pattern, `..\FetalSVR`).
 
 Detailed process files (pipeline internals, quantification, DICOM export, running/debugging, run comparison,
@@ -48,8 +49,8 @@ of a session; overwrite it at the end when the state changed (~20 lines, no pati
 
 ## Build / run
 ```
-docker build --secret id=qasl_key,src=G:\DATA\MOYAMOYA\IMAGER\qi-key-jeroen --build-arg APP_VERSION=1.2.1 -t jeroensnl/mri_diamox_umcu_clinicalasl_cvr_imager:1.2.1 .
-docker run --rm --network none -v G:\DATA\MOYAMOYA\IMAGER\ASLtest:/input:ro -v G:\DATA\MOYAMOYA\IMAGER\outputfolder:/output -v G:\DATA\MOYAMOYA\IMAGER\workingdir:/workingdir jeroensnl/mri_diamox_umcu_clinicalasl_cvr_imager:1.2.1 /input /output /workingdir --inference-method ssvb
+docker build --secret id=qasl_key,src=G:\DATA\MOYAMOYA\IMAGER\qi-key-jeroen --build-arg APP_VERSION=1.2.1 -t jeroensnl/clinicalasl_umcu_imagr:1.2.1 .
+docker run --rm --network none -v G:\DATA\MOYAMOYA\IMAGER\ASLtest:/input:ro -v G:\DATA\MOYAMOYA\IMAGER\outputfolder:/output -v G:\DATA\MOYAMOYA\IMAGER\workingdir:/workingdir jeroensnl/clinicalasl_umcu_imagr:1.2.1 /input /output /workingdir --inference-method ssvb
 ```
 Working-tree code without rebuild: `docker run ... -w /fix -e PYTHONPATH=/fix -v <repo>\python:/fix:ro --entrypoint python
 <image> /fix/run_pipeline.py ...` (or `/fix/export_results.py <workingdir> <outputdir>` = step 12 only, ~10 min).
