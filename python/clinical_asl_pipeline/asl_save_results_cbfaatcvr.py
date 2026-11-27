@@ -40,6 +40,7 @@ from clinical_asl_pipeline.asl_smooth_image import asl_smooth_image
 from clinical_asl_pipeline.utils.save_figure_to_png import save_figure_to_png
 from clinical_asl_pipeline.utils.save_png_to_dicom import save_png_to_dicom  
 from clinical_asl_pipeline.utils.save_data_nifti import save_data_nifti
+from clinical_asl_pipeline.utils.dicom_common import DISCLAIMER
 from clinical_asl_pipeline.utils.save_data_dicom_grayscale import save_data_dicom as save_data_dicom_grayscale
 from clinical_asl_pipeline.utils.save_data_dicom_color import save_data_dicom as save_data_dicom_color
 
@@ -200,6 +201,7 @@ def asl_save_results_cbfaatcvr(subject):
                         ) # e.g., "ASL_CBF_postACZ_1015_1.dcm"
                     except Exception as e:
                         logging.error(f"Failed to save DICOM for {type_tag} ({context_study_tag}): {e}")
+                        raise  # a missing series must fail the run (non-zero exit for IMAGR)
 
     # === Helper: Save PNG ===
     def save_png(context, fields):
@@ -209,10 +211,10 @@ def asl_save_results_cbfaatcvr(subject):
             if data is not None:
                 if field == 'CVR_smth':
                     png_name = 'ASL_CVR'
-                    title_name = 'ASL CVR [ClinicalASL, NOT CE MARKED]'
+                    title_name = f'ASL CVR [{DISCLAIMER}]'
                 else:
                     png_name = map_name(type_tag, context_study_tag, '_')  # e.g., ASL_CBF_preACZ
-                    title_name = f"{map_name(type_tag, context_study_tag)} [ClinicalASL, NOT CE MARKED]"  # e.g., ASL CBF preACZ
+                    title_name = f"{map_name(type_tag, context_study_tag)} [{DISCLAIMER}]"  # e.g., ASL CBF preACZ
                 
                 save_figure_to_png(data, subject['nanmask_combined'], subject[range_tag],
                                     subject['RESULTSdir'], png_name, title_name, type_tag, cmap)                
@@ -262,7 +264,7 @@ def asl_save_results_cbfaatcvr(subject):
                     save_png_to_dicom(input_png_path, output_dcm_path, series_description, series_instance_uid, instance_number, dcm_source_path )
                 except Exception as e:
                     logging.error(f"Failed to save PNG as DICOM for {type_tag} {context_study_tag}: {e}")
-                    continue  # Skip to the next one
+                    raise  # a missing PNG DICOM must fail the run (non-zero exit for IMAGR)
 
     # === Final log ===
     logging.info(f"Results complete: PACS-ready DICOMS, NIFTI, .png's saved for subject {subject['SUBJECTdir']}")
