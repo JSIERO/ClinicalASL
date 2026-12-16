@@ -25,7 +25,7 @@ def load_parameters(config_path=None):
     if not os.path.exists(config_path):
         logging.warning(f"Config file '{config_path}' not found. Using hardcoded defaults.")
         hardcoded_defaults =  {
-        "version": "1.2.1",
+        "version": "1.2.2",
         "ASL scan": "multi-delay Look-Locker",
         "tau": 2,
         "N_BS": 4,
