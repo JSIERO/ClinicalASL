@@ -10,6 +10,13 @@ ClinicalASL Pipeline — Changelog
 
 ---
 
+## v1.2.2 — 2026-12-16 (minor; output-neutral for single-frame PACS/IMAGR input)
+
+- Fix: grayscale DICOM export from Philips Enhanced MR (multi-frame, scanner) input crashed in step 12
+  (`'FileDataset' object has no attribute 'RescaleSlope'`): the Real World Value Mapping now takes the map's slope
+  directly instead of the top-level RescaleSlope, which multi-frame DICOM does not have. Single-frame output unchanged.
+  Found in a research vTR test on scanner data (2026-12-16).
+
 ## v1.2.1 — 2026-11-19 (minor; verification in the nightly run, image not built yet)
 
 - Docker Hub repository renamed to `jeroensnl/clinicalasl_umcu_imagr` (was

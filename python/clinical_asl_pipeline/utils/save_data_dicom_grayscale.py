@@ -31,9 +31,9 @@ MR_IMAGE = "1.2.840.10008.5.1.4.1.1.4"  # MR Image Storage (single-frame)
 CVR_SERIES_NUMBER = 888
 
 
-def set_real_world_value_mapping(ds, type_tag, unit_str):
+def set_real_world_value_mapping(ds, type_tag, unit_str, slope, intercept=0.0):
     """Real World Value mapping for the derived map (replaces the inherited Philips RWVM of the source data).
-    Uses RescaleSlope/Intercept already set on ds."""
+    slope/intercept are passed in: Enhanced MR (multi-frame) has no top-level RescaleSlope."""
     mu = Dataset()
     mu.CodeValue = unit_str
     mu.CodingSchemeDesignator = "UCUM"
@@ -46,8 +46,8 @@ def set_real_world_value_mapping(ds, type_tag, unit_str):
     else:  # unsigned (CBF, AAT, ATA): [0, 65535]
         rwv.RealWorldValueFirstValueMapped = 0
         rwv.RealWorldValueLastValueMapped = 2 ** ds.BitsStored - 1
-    rwv.RealWorldValueSlope = float(ds.RescaleSlope)
-    rwv.RealWorldValueIntercept = float(ds.RescaleIntercept)
+    rwv.RealWorldValueSlope = float(slope)
+    rwv.RealWorldValueIntercept = float(intercept)
     rwv.MeasurementUnitsCodeSequence = Sequence([mu])
     rwv.LUTExplanation = f"{type_tag.upper()} [{unit_str}]"
     rwv.LUTLabel = type_tag.upper()  # Type 1 in the RWV Mapping Item Macro (SH, max 16 chars)
@@ -84,7 +84,7 @@ def save_data_dicom(image, source_dicom_path, output_dicom_dir, name, value_rang
                 frame.FrameVOILUTSequence[0].WindowCenter = center
                 frame.FrameVOILUTSequence[0].WindowWidth = width
             dc.clean_frame_timing(frame)
-        set_real_world_value_mapping(ds, type_tag, unit_str)
+        set_real_world_value_mapping(ds, type_tag, unit_str, slope)
         ds.save_as(dc.output_path(output_dicom_dir, name, ds, singleframe=False), enforce_file_format=True)
         dc.log_series_saved('multi-frame grayscale', name, ds, 1)
         return
@@ -113,6 +113,6 @@ def save_data_dicom(image, source_dicom_path, output_dicom_dir, name, value_rang
         ds.PixelData = slice_img.tobytes()
         dc.set_common_metadata(ds, name, unit_str, type_tag)
         dc.add_source_dicom_reference(ds, source_dicom_path)
-        set_real_world_value_mapping(ds, type_tag, unit_str)
+        set_real_world_value_mapping(ds, type_tag, unit_str, slope)
         ds.save_as(dc.output_path(output_dicom_dir, name, ds, singleframe=True), enforce_file_format=True)
     dc.log_series_saved('single-frame grayscale', name, ds, len(templates))
