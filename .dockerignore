@@ -6,3 +6,7 @@ _logs
 **/*.pyc
 qi-key*
 *.log
+# research-only variable-TR (vTR) code: not in the clinical image
+python/run_pipeline_vTR.py
+python/clinical_asl_pipeline/main_pipeline_vTR.py
+python/clinical_asl_pipeline/config/config_vTR.json
